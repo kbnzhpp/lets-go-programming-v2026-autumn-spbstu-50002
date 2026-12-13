@@ -17,33 +17,11 @@ var (
 	ErrAlreadyRun   = errors.New("conveyer already started")
 )
 
-type conveyer interface {
-	RegisterDecorator(
-		fn func(ctx context.Context, input chan string, output chan string) error,
-		input string,
-		output string,
-	)
-	RegisterMultiplexer(
-		fn func(ctx context.Context, inputs []chan string, output chan string) error,
-		inputs []string,
-		output string,
-	)
-	RegisterSeparator(
-		fn func(ctx context.Context, input chan string, outputs []chan string) error,
-		input string,
-		outputs []string,
-	)
-	Run(ctx context.Context) error
-	Send(input string, data string) error
-	Recv(output string) (string, error)
-}
-
 type Conveyer struct {
 	size     int
 	mu       sync.RWMutex
 	channels map[string]chan string
 	handlers []func(ctx context.Context) error
-	closed   map[string]bool
 	started  atomic.Bool
 	stopping chan struct{}
 }
@@ -58,14 +36,14 @@ func New(size int) *Conveyer {
 	return pipeline
 }
 
-func (c *Conveyer) channel(id string) chan string {
+func (c *Conveyer) channel(name string) chan string {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 
-	channel, ok := c.channels[id]
+	channel, ok := c.channels[name]
 	if !ok {
 		channel = make(chan string, c.size)
-		c.channels[id] = channel
+		c.channels[name] = channel
 	}
 
 	return channel

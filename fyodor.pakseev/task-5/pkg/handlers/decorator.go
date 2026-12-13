@@ -39,12 +39,15 @@ func PrefixDecoratorFunc(ctx context.Context, input chan string, output chan str
 			if !ok {
 				return nil
 			}
+
 			if strings.Contains(data, noDecorator) {
 				return fmt.Errorf("%w: %q", ErrCantBeDecorated, data)
 			}
+
 			if !strings.HasPrefix(data, decoratorPrefix) {
 				data = decoratorPrefix + data
 			}
+
 			if !send(ctx, output, data) {
 				return nil
 			}
