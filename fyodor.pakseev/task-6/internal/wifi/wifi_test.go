@@ -14,12 +14,12 @@ import (
 
 var errTest = errors.New("test error")
 
-var (
-	addr1 = net.HardwareAddr{0x00, 0x11, 0x22, 0x33, 0x44, 0x55}
-	addr2 = net.HardwareAddr{0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff}
-)
-
 func testInterfaces() []*mdwifi.Interface {
+	var (
+		addr1 = net.HardwareAddr{0x00, 0x11, 0x22, 0x33, 0x44, 0x55}
+		addr2 = net.HardwareAddr{0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff}
+	)
+
 	return []*mdwifi.Interface{
 		{Name: "wlan0", HardwareAddr: addr1},
 		{Name: "wlan1", HardwareAddr: addr2},
@@ -35,6 +35,11 @@ func TestNew(t *testing.T) {
 }
 
 func TestGetAddresses(t *testing.T) {
+	var (
+		addr1 = net.HardwareAddr{0x00, 0x11, 0x22, 0x33, 0x44, 0x55}
+		addr2 = net.HardwareAddr{0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff}
+	)
+
 	t.Parallel()
 
 	cases := []struct {
@@ -73,6 +78,8 @@ func TestGetAddresses(t *testing.T) {
 }
 
 func TestGetNames(t *testing.T) {
+	var addr1 = net.HardwareAddr{0x00, 0x11, 0x22, 0x33, 0x44, 0x55}
+
 	t.Parallel()
 
 	cases := []struct {
