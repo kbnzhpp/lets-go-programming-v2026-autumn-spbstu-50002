@@ -35,12 +35,12 @@ func TestNew(t *testing.T) {
 }
 
 func TestGetAddresses(t *testing.T) {
+	t.Parallel()
+
 	var (
 		addr1 = net.HardwareAddr{0x00, 0x11, 0x22, 0x33, 0x44, 0x55}
 		addr2 = net.HardwareAddr{0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff}
 	)
-
-	t.Parallel()
 
 	cases := []struct {
 		name       string
@@ -78,11 +78,9 @@ func TestGetAddresses(t *testing.T) {
 }
 
 func TestGetNames(t *testing.T) {
-	var (
-		addr1 = net.HardwareAddr{0x00, 0x11, 0x22, 0x33, 0x44, 0x55}
-	)
-
 	t.Parallel()
+
+	addr1 := net.HardwareAddr{0x00, 0x11, 0x22, 0x33, 0x44, 0x55}
 
 	cases := []struct {
 		name       string
